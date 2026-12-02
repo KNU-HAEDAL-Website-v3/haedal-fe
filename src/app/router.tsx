@@ -1,6 +1,6 @@
 import { BrowserRouter, Route, Routes } from 'react-router'
 
-import Header from '../shared/layouts/Header'
+import SiteLayout from '../shared/layouts/SiteLayout'
 
 import HomePage from '../features/home/HomePage'
 import SecretBoardPage from '../features/secretboard/SecretBoardPage'
@@ -10,14 +10,14 @@ import CalendarPage from "../features/calendar/CalendarPage.tsx";
 export default function AppRouter() {
     return (
         <BrowserRouter>
-            <Header />
-
-            <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/secretboard" element={<SecretBoardPage />} />
-                <Route path="/calendar" element={<CalendarPage />} />
-                <Route path="/contribution" element={<ContributionPage />} />
-            </Routes>
+            <SiteLayout>
+                <Routes>
+                    <Route path="/" element={<HomePage />} />
+                    <Route path="/secretboard" element={<SecretBoardPage />} />
+                    <Route path="/calendar" element={<CalendarPage />} />
+                    <Route path="/contribution" element={<ContributionPage />} />
+                </Routes>
+            </SiteLayout>
         </BrowserRouter>
     )
 }

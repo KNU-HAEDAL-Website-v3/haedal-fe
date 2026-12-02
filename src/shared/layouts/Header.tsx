@@ -1,9 +1,10 @@
 import { Link } from 'react-router'
+import './Header.css'
 
 export default function Header() {
     return (
         <header>
-            <nav>
+            <nav className="header-nav">
                 <Link to="/">해달</Link>
                 <Link to="/secretboard">옹달샘</Link>
                 <Link to="/calendar">일정</Link>
