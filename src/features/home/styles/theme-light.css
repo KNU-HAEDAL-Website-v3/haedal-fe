@@ -1,0 +1,101 @@
+/* Light colours for the home route. */
+.haedal-home[data-haedal-theme="light"] {
+    --bg: #FFFFFF;
+    --surface: #F4F4F6;
+    --surface-hover: #EAEAEE;
+    --text: #0A0A0F;
+    --text-strong: #000000;
+    --text-soft: #3E3E48;
+    --muted: #5C5C68;
+    --faint: #9A9AA6;
+    --accent: #2F6BF0;
+    --accent-soft: #2F6BF0;
+    --accent-wash: rgba(47, 107, 240, .10);
+    --line: rgba(0, 0, 0, .09);
+    --line-strong: rgba(0, 0, 0, .18);
+    --border: 1px solid var(--line);
+    --grid-gap: #E4E4EA;
+    --visual-night: #0A0A0F;
+
+    /* Cards: black on the white page (the dark theme's white cards, inverted). */
+    --card: #0A0A0F;
+    --card-sunk: #18181F;
+    --card-ink: #FFFFFF;
+    --card-muted: #A4A4B2;
+    --card-faint: #686876;
+    --card-line: #26262F;
+    --card-line-strong: #383843;
+    color-scheme: light;
+}
+
+/* ---------- Background: the night sky's own gradient with the dark taken out; no stars ----------
+   Same stops as the dark sky (sections.css): violet top-left, teal top-right, indigo near the top,
+   violet low on the left, over a near-white base with a faint blue tint instead of navy. */
+.haedal-home[data-haedal-theme="light"] .star-field {
+    background:
+        radial-gradient(70% 60% at 0% 0%, rgba(150, 90, 235, .30), transparent 70%),
+        radial-gradient(55% 55% at 100% 0%, rgba(40, 170, 225, .28), transparent 70%),
+        radial-gradient(60% 45% at 38% 8%, rgba(110, 100, 240, .16), transparent 75%),
+        radial-gradient(50% 50% at 0% 100%, rgba(140, 110, 220, .14), transparent 70%),
+        linear-gradient(180deg, #F1F1FF 0%, #F6F7FF 45%, #FBFBFF 100%);
+}
+.haedal-home[data-haedal-theme="light"] .star-layer { display: none; }
+
+/* ---------- Hero: black wordmark ---------- */
+.haedal-home[data-haedal-theme="light"] .hero { color: var(--text); }
+.haedal-home[data-haedal-theme="light"] .hero-letter { fill: #000; }
+.haedal-home[data-haedal-theme="light"] .hero-tagline { fill: rgba(0, 0, 0, .72); }
+.haedal-home[data-haedal-theme="light"] .hero-symbol { stroke: #000; }
+/* HAE + the sun ring in red, DAL + the crescent in yellow (a deep gold, so it reads on the light page). */
+.haedal-home[data-haedal-theme="light"] .hero-letter.is-hae { fill: #E5323B; }
+.haedal-home[data-haedal-theme="light"] .hero-letter.is-dal { fill: #F2A900; }
+.haedal-home[data-haedal-theme="light"] .hero-symbol .is-hae { stroke: #E5323B; }
+.haedal-home[data-haedal-theme="light"] .hero-symbol .is-dal { stroke: #F2A900; }
+.haedal-home[data-haedal-theme="light"] .hero-orbit { stroke: rgba(0, 0, 0, .5); }
+
+/* Yellow eyebrows would vanish on white: a warm orange between the page's red and yellow. */
+.haedal-home[data-haedal-theme="light"] .kicker { color: #D9480F; }
+
+/* ---------- Home sections ---------- */
+.haedal-home[data-haedal-theme="light"] .about-pillars span::before,
+.haedal-home[data-haedal-theme="light"] .about-pillars span::after { background: rgba(0, 0, 0, .2); }
+
+/* Photo placeholders and empty photo frames: black instead of navy, with the page's red and yellow. */
+.haedal-home[data-haedal-theme="light"] :is(.photo, .club-photo) { background: var(--card); }
+.haedal-home[data-haedal-theme="light"] .photo-placeholder {
+    background:
+        radial-gradient(120% 90% at 20% 0%, rgba(255, 90, 90, .22), transparent 60%),
+        radial-gradient(90% 80% at 100% 100%, rgba(255, 201, 60, .18), transparent 60%),
+        linear-gradient(160deg, #1C1C24, #0A0A0F);
+}
+
+/* Track cards are photos with a dark wash: their text stays white. */
+.haedal-home[data-haedal-theme="light"] .track-card {
+    --text-strong: #FFFFFF;
+    --muted: rgba(255, 255, 255, .72);
+    background: var(--card);
+}
+.haedal-home[data-haedal-theme="light"] .track-card.is-active {
+    background: var(--card);
+    box-shadow: inset 0 0 0 1px var(--card-line-strong);
+}
+
+.haedal-home[data-haedal-theme="light"] .schedule-months ul li { color: #D4D4DE; }
+
+/* ---------- Dialog ---------- */
+.haedal-home[data-haedal-theme="light"] dialog { background: var(--bg); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .25); }
+.haedal-home[data-haedal-theme="light"] dialog::backdrop { background: rgba(10, 10, 15, .35); }
+
+/* ---------- Theme toggle (Header.tsx), both themes ---------- */
+.haedal-home .theme-toggle {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--r-sm);
+    color: var(--muted);
+    transition: color .4s var(--ease), background .4s var(--ease);
+}
+.haedal-home .theme-toggle:hover { color: var(--text); background: var(--surface); }
+.haedal-home .theme-toggle .pixel-icon { width: 18px; height: 18px; }
