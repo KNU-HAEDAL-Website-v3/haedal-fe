@@ -1,3 +1,36 @@
+/* Headings and the news dialog */
+.haedal-home dialog .news-image { margin: 20px 0; }
+.haedal-home .split-heading { display: grid; grid-template-columns: 1fr minmax(0, 420px); gap: 20px 40px; align-items: end; }
+.haedal-home .split-heading-side { display: grid; gap: 16px; }
+.haedal-home .kicker { margin: 0 0 14px; font-size: 12px; font-weight: 800; letter-spacing: .14em; color: var(--highlight); }
+.haedal-home .headline { margin: 0; font-size: clamp(26px, 3vw, 36px); font-weight: 800; line-height: 1.35; letter-spacing: -0.03em; color: var(--text-strong); }
+.haedal-home .lede { margin: 0; font-size: 15px; line-height: 1.8; color: var(--text-soft); }
+.haedal-home .lede strong { color: var(--text-strong); }
+
+.haedal-home .news-image {
+    display: flex;
+    align-items: flex-end;
+    min-height: 160px;
+    padding: 20px 24px;
+    border-radius: var(--r-md);
+    font-family: var(--font-pixel);
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: #fff;
+    background:
+        radial-gradient(90% 70% at 0% 0%, color-mix(in srgb, var(--accent) 35%, transparent), transparent 65%),
+        var(--visual-night);
+    transition: transform var(--dur) var(--ease);
+}
+.haedal-home .news-image.is-photo { position: relative; overflow: hidden; padding: 0; aspect-ratio: 4 / 3; min-height: 0; }
+@media (max-width: 760px) {
+    .haedal-home .split-heading { grid-template-columns: 1fr; gap: 20px; }
+}
+
+.haedal-home #explore, .haedal-home #activities, .haedal-home #tracks, .haedal-home #schedule, .haedal-home #news-rail { scroll-margin-top: 88px; }
+
 /* ==========================================================================
    Home — the night sheet below the hero
    The hero's cell grid keeps running down the page as a faint backdrop
@@ -22,74 +55,6 @@
     padding: 0 var(--sheet-pad) 1px;
     /* Wide stages (the Ideathon collage, the club rail) run out to the screen's edges, not past them. */
     overflow-x: clip;
-}
-
-/* ---------- Star field: fixed 2-layer parallax sky behind the whole home page ----------
-   Painted over the page's (canvas) background and under everything else; the hero and the
-   night sheet are transparent so it shows through.
-   Star tiles are generated SVGs (StarField.tsx), which also sets each layer's --tile size. */
-.haedal-home .star-field {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    overflow: hidden;
-    pointer-events: none;
-}
-/* Home sky colour (the HAEDAL key visual): violet in the top-left, teal in the top-right,
-   settling into deep navy toward the bottom. Fixed to the screen, so it stays put while the stars drift.
-   The fixed layers move with the page scroll. */
-.haedal-home {
-    --bg: #030735;
-    --surface: #080D45;
-    --surface-hover: #0F1656;
-    --grid-gap: #171E5A;
-    --visual-night: #050A3D;
-}
-.haedal-home .star-field {
-    background:
-        radial-gradient(70% 60% at 0% 0%, rgba(80, 20, 135, .85), transparent 70%),
-        radial-gradient(55% 55% at 100% 0%, rgba(6, 92, 138, .8), transparent 70%),
-        radial-gradient(60% 45% at 38% 8%, rgba(36, 24, 135, .7), transparent 75%),
-        radial-gradient(50% 50% at 0% 100%, rgba(28, 18, 80, .6), transparent 70%),
-        linear-gradient(180deg, #080B52 0%, #050843 45%, #020633 100%);
-}
-.haedal-home .star-layer {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    /* One extra tile below the screen, so the layer can wrap a whole tile without a gap. */
-    height: calc(100% + var(--tile));
-    background-repeat: repeat;
-    background-size: var(--tile) var(--tile);
-}
-/* Far: small faint stars, slow. Near: bigger shining stars, faster. */
-.haedal-home .star-layer.is-far { --depth: .1; }
-.haedal-home .star-layer.is-near { --depth: .25; }
-
-/* Parallax, pure CSS: a scroll-driven animation tied to the page scroll, run by the compositor in
-   the same frame as the scroll (no JS, no lag). Each iteration moves the layer up one tile while
-   the page scrolls tile / depth px, so the layer travels depth × scroll and wraps seamlessly.
-   Without support (or with reduced motion) the stars simply stay still. */
-@keyframes haedal-home-star-drift {
-    from { transform: translate3d(0, 0, 0); }
-    to { transform: translate3d(0, calc(var(--tile) * -1), 0); }
-}
-@supports (animation-timeline: scroll()) {
-    @media (prefers-reduced-motion: no-preference) {
-        .haedal-home .star-layer {
-            --loops: 40;
-            will-change: transform;
-            animation-name: haedal-home-star-drift;
-            animation-timing-function: linear;
-            animation-fill-mode: both;
-            animation-iteration-count: var(--loops);
-            animation-duration: auto;
-            animation-timeline: scroll(root block);
-            /* Range in scroll px: (tile / depth) per loop. Pages shorter than this just stop early. */
-            animation-range: 0px calc(var(--tile) / var(--depth) * var(--loops));
-        }
-    }
 }
 
 /* The moon already leaves a band of sky under the hero, so the first section starts closer. */
@@ -429,7 +394,7 @@
     text-overflow: ellipsis;
 }
 
-/* ---------- Home section headings (HomeHeading.tsx; the shared .split-heading is in style.css) ---------- */
+/* ---------- Home section headings (HomeHeading.tsx) ---------- */
 .haedal-home .home-heading { margin-bottom: 48px; }
 .haedal-home .about-section .home-heading { margin-bottom: 0; }
 .haedal-home .club-rail .home-heading { margin-bottom: 0; }
@@ -597,8 +562,4 @@
     .haedal-home .recruit { grid-template-columns: 1fr; padding: 40px 24px 0; }
     .haedal-home .recruit-friends { width: 80%; margin: 0 auto -6px; }
     .haedal-home .club-rail-row { --rail-h: min(56svh, 104vw); }
-}
-/* Phones and touch screens: the star field holds still (no scroll-linked layers to composite). */
-@media (max-width: 760px), (hover: none) {
-    .haedal-home .star-layer { animation: none !important; will-change: auto !important; }
 }

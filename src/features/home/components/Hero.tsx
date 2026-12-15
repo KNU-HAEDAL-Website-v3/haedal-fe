@@ -1,5 +1,5 @@
 import {DataMoon} from './DataMoon';
-import {onTypewriterSettled} from '../lib/typewriter';
+import {onTypewriterSettled} from '../../../shared/lib/typewriter';
 import {useEffect, useLayoutEffect, useRef, useState, type CSSProperties} from 'react';
 
 // Night-sky hero: a sheet of rounded square cells with a giant "data moon" (the club logo filled with

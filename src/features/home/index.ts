@@ -1,4 +1,4 @@
-export {HomePage, HomePage as default} from './pages/HomePage';
+export {HomeContent, HomePage, HomePage as default} from './pages/HomePage.tsx';
 export type {HomeNavigation} from './data/navigation';
 
 export const homeFeature = {

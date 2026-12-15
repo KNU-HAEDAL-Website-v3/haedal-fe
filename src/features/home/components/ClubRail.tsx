@@ -4,7 +4,7 @@ import {NEWS} from '../data/news';
 import {useInView} from '../hooks/useInView';
 import {koreaToday} from '../lib/date';
 import {NewsDialog} from './dialogs/NewsDialog';
-import {useModal} from '../hooks/useModal';
+import {useModal} from '../../../shared/hooks/useModal';
 import {PhotoPlaceholder} from './PhotoPlaceholder';
 import {CLUB_GROUPS} from '../data/homeContent';
 import {useHorizontalPin} from '../hooks/useHorizontalPin';

@@ -1,0 +1,91 @@
+.haedal-home {
+    /* Night sky */
+    --bg: #030735;
+    --surface: #080D45;
+    --surface-hover: #0F1656;
+    --text: #E6EAF2;
+    --text-strong: #FFFFFF;
+    --text-soft: #C3C7E2;
+    --muted: #8E9AB6;
+    --faint: #58627C;
+    --accent: #3D7BFF;
+    --accent-soft: #7FA6FF;
+    --accent-ink: #FFFFFF;
+    --accent-wash: rgba(61, 123, 255, .14);
+    --highlight: #FFC93C;
+    --highlight-hover: #FFD86B;
+    --highlight-ink: #14163A;
+    --line: rgba(255, 255, 255, .08);
+    --line-strong: rgba(255, 255, 255, .18);
+    --border: 1px solid var(--line);
+    --grid-gap: #171E5A;
+    --visual-night: #050A3D;  /* the news tiles behind pixel titles */
+
+    /* Light cards on the sky */
+    --card: #FFFFFF;
+    --card-sunk: #F4F5FA;
+    --card-ink: #0A0A0F;
+    --card-muted: #6B6B76;
+    --card-faint: #B4B4BF;
+    --card-line: #ECECF1;
+    --card-line-strong: #DCDDE6;
+
+    /* Corners: one scale for everything */
+    --r-xs: 4px;    /* badges, tags, photos */
+    --r-sm: 6px;    /* buttons, inputs, tiles */
+    --r-md: 12px;   /* rows, small panels */
+    --r-lg: 24px;   /* cards */
+    --r-xl: 32px;   /* big panels */
+    --r-pill: 999px;
+    --tile-radius: var(--r-sm);
+    --radius: var(--r-sm);
+
+    --font-sans: 'Haedal Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --font-mono: 'Haedal JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --font-pixel: 'Haedal Geist Pixel', var(--font-mono);
+
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --dur: .6s;
+
+    --gutter: 40px;
+    --space-section: 176px;
+    color-scheme: dark;
+}
+
+/* Light colours for the site. */
+.haedal-home[data-haedal-theme="light"] {
+    --bg: #FFFFFF;
+    --surface: #F4F4F6;
+    --surface-hover: #EAEAEE;
+    --text: #0A0A0F;
+    --text-strong: #000000;
+    --text-soft: #3E3E48;
+    --muted: #5C5C68;
+    --faint: #9A9AA6;
+    --accent: #2F6BF0;
+    --accent-soft: #2F6BF0;
+    --accent-wash: rgba(47, 107, 240, .10);
+    --line: rgba(0, 0, 0, .09);
+    --line-strong: rgba(0, 0, 0, .18);
+    --border: 1px solid var(--line);
+    --grid-gap: #E4E4EA;
+    --visual-night: #0A0A0F;
+
+    /* Cards: black on the white page (the dark theme's white cards, inverted). */
+    --card: #0A0A0F;
+    --card-sunk: #18181F;
+    --card-ink: #FFFFFF;
+    --card-muted: #A4A4B2;
+    --card-faint: #686876;
+    --card-line: #26262F;
+    --card-line-strong: #383843;
+    color-scheme: light;
+}
+
+@media (max-width: 1024px) {
+    .haedal-home { --gutter: 28px; }
+}
+
+@media (max-width: 760px) {
+    .haedal-home { --gutter: 16px; --space-section: 120px; }
+}

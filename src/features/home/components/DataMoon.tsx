@@ -1,5 +1,5 @@
 import {useEffect, useRef} from 'react';
-import {holdTypewriter, isTypewriterIntroActive} from '../lib/typewriter';
+import {holdTypewriter, isTypewriterIntroActive} from '../../../shared/lib/typewriter';
 
 // 데이터 달 (Data Moon): the club logo — a full circle (해) on the left and a crescent (달) on
 // the right — drawn as a big silhouette filled with lines of real Python / JavaScript code at

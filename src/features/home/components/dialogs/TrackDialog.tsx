@@ -1,4 +1,4 @@
-import {BootcampLink} from './BootcampLink';
+import {BootcampLink} from '../../../../shared/components/dialogs/BootcampLink';
 import type {Track} from '../../types/track';
 
 export function TrackDialog({track, bootcampHref}: {track: Track; bootcampHref?: string}) {

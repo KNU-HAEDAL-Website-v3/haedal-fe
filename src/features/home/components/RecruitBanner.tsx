@@ -1,8 +1,8 @@
 import friends from '../assets/haedal-friends.png';
-import {ArrowIcon} from './PixelIcon';
-import {SocialLinks} from './SocialLinks';
+import {ArrowIcon} from '../../../shared/components/PixelIcon';
+import {SocialLinks} from '../../../shared/components/SocialLinks';
 import {RECRUIT} from '../data/homeContent';
-import {useMembershipDialogs} from '../hooks/useMembershipDialogs';
+import {useMembershipDialogs} from '../../../shared/hooks/useMembershipDialogs';
 import {Reveal} from './Reveal';
 
 // Closing banner: the recruiting call, a button to the application guide with the Discord and

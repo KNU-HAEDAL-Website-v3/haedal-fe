@@ -1,7 +1,7 @@
 import {useState, type CSSProperties} from 'react';
 import {useInView} from '../hooks/useInView';
-import {useModal} from '../hooks/useModal';
-import {ArrowIcon} from './PixelIcon';
+import {useModal} from '../../../shared/hooks/useModal';
+import {ArrowIcon} from '../../../shared/components/PixelIcon';
 import {PhotoPlaceholder} from './PhotoPlaceholder';
 import {TRACKS} from '../data/tracks';
 import {TrackDialog} from './dialogs/TrackDialog';

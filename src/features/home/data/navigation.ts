@@ -1,15 +1,6 @@
-export interface HomeLink {
-    label: string;
-    href?: string;
-}
+import type {SiteNavigation} from '../../../shared/data/navigation';
 
-export interface HomeNavigation {
-    homeHref: string;
-    header: readonly HomeLink[];
-    footer: readonly {title: string; links: readonly HomeLink[]}[];
-    calendarHref?: string;
-    bootcampHref?: string;
-}
+export type HomeNavigation = SiteNavigation;
 
 export const HOME_NAVIGATION: HomeNavigation = {
     homeHref: '#haedal-home',

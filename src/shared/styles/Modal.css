@@ -1,0 +1,36 @@
+.haedal-home dialog {
+    width: min(560px, calc(100vw - 32px));
+    max-height: 85vh;
+    padding: 40px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .7);
+}
+.haedal-home dialog::backdrop { background: rgba(4, 6, 12, .65); backdrop-filter: blur(4px); }
+.haedal-home dialog h2 { font-size: 28px; margin: 4px 0 16px; }
+.haedal-home dialog p { color: var(--muted); }
+.haedal-home dialog .eyebrow, .haedal-home dialog .kicker { margin-bottom: 12px; }
+.haedal-home dialog label { display: block; font-size: 13px; font-weight: 600; margin: 18px 0; }
+.haedal-home dialog input, .haedal-home dialog textarea, .haedal-home dialog select { display: block; width: 100%; margin-top: 8px; }
+.haedal-home dialog textarea { min-height: 140px; }
+.haedal-home dialog .button { margin-top: 12px; }
+.haedal-home dialog .close { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; display: grid; place-items: center; border: var(--border); border-radius: var(--r-sm); font-size: 20px; line-height: 1; color: var(--muted); transition: color .4s var(--ease), border-color .4s var(--ease); }
+.haedal-home dialog .close:hover { color: var(--text); border-color: var(--text); }
+
+.haedal-home dialog details { border-top: var(--border); padding: 16px 0; }
+.haedal-home dialog details:last-child { border-bottom: var(--border); }
+.haedal-home summary { cursor: pointer; list-style: none; font-weight: 600; display: flex; justify-content: space-between; gap: 16px; }
+.haedal-home summary::-webkit-details-marker { display: none; }
+.haedal-home summary::after { content: '+'; font-family: var(--font-mono); color: var(--muted); }
+.haedal-home details[open] summary::after { content: '−'; }
+.haedal-home details p { margin: 10px 0 0; font-size: 15px; }
+
+@media (max-width: 760px) {
+    .haedal-home dialog { padding: 28px 20px; }
+}
+
+.haedal-home[data-haedal-theme="light"] dialog { background: var(--bg); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .25); }
+.haedal-home[data-haedal-theme="light"] dialog::backdrop { background: rgba(10, 10, 15, .35); }
+.haedal-home dialog .account-id { overflow-wrap: anywhere; }

@@ -1,0 +1,27 @@
+.haedal-home .button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    white-space: nowrap;
+    border-radius: var(--r-sm);
+    transition: background var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.haedal-home .small { min-height: 36px; padding: 0 14px; font-size: 13px; }
+.haedal-home .button:hover { background: var(--surface-hover); border-color: var(--text); }
+.haedal-home .button:active { transform: translateY(1px); }
+.haedal-home .button .pixel-icon { transition: transform var(--dur) var(--ease); }
+.haedal-home .button:hover .pixel-icon { transform: translateX(3px); }
+.haedal-home .mint { background: var(--text); color: var(--bg); border-color: var(--text); }
+.haedal-home .mint:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.haedal-home .button:disabled:hover { background: var(--surface); border-color: var(--line-strong); transform: none; }
