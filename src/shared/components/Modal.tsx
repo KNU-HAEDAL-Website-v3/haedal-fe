@@ -1,11 +1,6 @@
-import {createContext, useCallback, useContext, useMemo, useRef, useState, type MouseEvent, type ReactNode} from 'react';
-
-interface ModalApi {
-    open: (content: ReactNode) => void;
-    close: () => void;
-}
-
-const ModalContext = createContext<ModalApi>({open: () => {}, close: () => {}});
+import {useCallback, useMemo, useRef, useState, type MouseEvent, type ReactNode} from 'react';
+import '../styles/Modal.css';
+import {ModalContext} from '../hooks/useModal';
 
 export function ModalProvider({children}: {children: ReactNode}) {
     const dialog = useRef<HTMLDialogElement>(null);
@@ -38,5 +33,3 @@ export function ModalProvider({children}: {children: ReactNode}) {
         </ModalContext.Provider>
     );
 }
-
-export const useModal = () => useContext(ModalContext);

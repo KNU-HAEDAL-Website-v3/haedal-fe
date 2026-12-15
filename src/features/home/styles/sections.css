@@ -1,0 +1,565 @@
+/* Headings and the news dialog */
+.haedal-home dialog .news-image { margin: 20px 0; }
+.haedal-home .split-heading { display: grid; grid-template-columns: 1fr minmax(0, 420px); gap: 20px 40px; align-items: end; }
+.haedal-home .split-heading-side { display: grid; gap: 16px; }
+.haedal-home .kicker { margin: 0 0 14px; font-size: 12px; font-weight: 800; letter-spacing: .14em; color: var(--highlight); }
+.haedal-home .headline { margin: 0; font-size: clamp(26px, 3vw, 36px); font-weight: 800; line-height: 1.35; letter-spacing: -0.03em; color: var(--text-strong); }
+.haedal-home .lede { margin: 0; font-size: 15px; line-height: 1.8; color: var(--text-soft); }
+.haedal-home .lede strong { color: var(--text-strong); }
+
+.haedal-home .news-image {
+    display: flex;
+    align-items: flex-end;
+    min-height: 160px;
+    padding: 20px 24px;
+    border-radius: var(--r-md);
+    font-family: var(--font-pixel);
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: #fff;
+    background:
+        radial-gradient(90% 70% at 0% 0%, color-mix(in srgb, var(--accent) 35%, transparent), transparent 65%),
+        var(--visual-night);
+    transition: transform var(--dur) var(--ease);
+}
+.haedal-home .news-image.is-photo { position: relative; overflow: hidden; padding: 0; aspect-ratio: 4 / 3; min-height: 0; }
+@media (max-width: 760px) {
+    .haedal-home .split-heading { grid-template-columns: 1fr; gap: 20px; }
+}
+
+.haedal-home #explore, .haedal-home #activities, .haedal-home #tracks, .haedal-home #schedule, .haedal-home #news-rail { scroll-margin-top: 88px; }
+
+/* ==========================================================================
+   Home — the night sheet below the hero
+   The hero's cell grid keeps running down the page as a faint backdrop
+   (same columns, same cell size, offset by the half cell the hero crops),
+   and every block is built from the hero's material: rounded night tiles
+   separated by grey gaps, mono micro-labels, Geist Pixel for numbers and
+   glyphs, electric blue as the one accent.
+   ========================================================================== */
+
+/* Hero lives in hero.css */
+
+/* ---------- Night sheet: full-bleed night sky under the hero ---------- */
+.haedal-home .night-sheet {
+    --cols: 7;
+    --cell: calc(100cqw / var(--cols));
+
+    position: relative;
+    isolation: isolate;
+    width: 100cqw;
+    margin-left: calc(50% - 50cqw);
+    --sheet-pad: max(var(--gutter), calc((100cqw - var(--page)) / 2));
+    padding: 0 var(--sheet-pad) 1px;
+    /* Wide stages (the Ideathon collage, the club rail) run out to the screen's edges, not past them. */
+    overflow-x: clip;
+}
+
+/* The moon already leaves a band of sky under the hero, so the first section starts closer. */
+.haedal-home .night-sheet > .section:first-child { padding-top: calc(var(--space-section) * .5); }
+
+/* ---------- Section heading in the night ---------- */
+.haedal-home .night-sheet .section-heading {
+    padding-top: 20px;
+    border-top: 1px solid var(--line-strong);
+}
+.haedal-home .night-sheet .section-heading h2 { color: var(--text-strong); }
+.haedal-home .night-sheet .section-heading > a:hover { color: var(--accent-soft); border-color: var(--accent-soft); }
+
+/* ---------- Tile sheet base (bento): rounded tiles over grey gaps, like the hero ---------- */
+.haedal-home .bento {
+    display: grid;
+    gap: 2px;
+    padding: 2px;
+    border-radius: calc(var(--tile-radius, 0px) + 2px);
+    background: var(--grid-gap, var(--line));
+}
+.haedal-home .cell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 24px;
+    border-radius: var(--tile-radius, 0px);
+    background: var(--bg);
+    text-align: left;
+    transition: background var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.haedal-home .cell-label { color: var(--faint); }
+.haedal-home .cell-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; }
+.haedal-home .cell-arrow {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: var(--border);
+    border-radius: 6px;
+    color: var(--muted);
+    transition: transform var(--dur) var(--ease), background var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+/* Hover: the hero's cell glow — faint blue wash and a blue inner rule. */
+.haedal-home button.cell:hover, .haedal-home a.cell:hover {
+    background: color-mix(in srgb, var(--accent) 7%, var(--bg));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-soft, var(--accent)) 35%, transparent);
+}
+.haedal-home button.cell:hover .cell-arrow { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); transform: translate(-4px, -4px) rotate(-45deg); }
+
+/* Pixel type for numbers and glyphs, as in the hero wordmark. */
+.haedal-home .stat-value, .haedal-home .board-date, .haedal-home .index-no { font-family: var(--font-pixel); }
+
+/* ---------- Tracks: expanding rail of six tall cards ---------- */
+.haedal-home .tracks-track { overflow-x: clip; }
+.haedal-home .tracks-stage { position: relative; z-index: 1; }
+.haedal-home .track-rail {
+    --notch: 6px;
+    --rail-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    gap: 8px;
+    height: clamp(393px, 47.88vw, 530px);
+}
+.haedal-home .track-card {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    border-radius: var(--tile-radius, 0px);
+    text-align: left;
+    color: #fff;
+    cursor: pointer;
+    background: transparent;
+    /* Outline only — no filled box behind the rail, so the entrance reads cleanly. */
+    box-shadow: inset 0 0 0 1px var(--grid-gap, var(--line));
+    transition: flex-grow .6s var(--rail-ease), background var(--dur) var(--ease), box-shadow var(--dur) var(--ease), filter .33s var(--ease);
+}
+/* Entrance (TrackGrid.tsx, once in view): the cards rise in one after another, rightmost first (--i).
+   Only opacity / transform are delayed; the hover transitions above stay immediate. */
+.haedal-home .track-rail { position: relative; z-index: 1; }
+/* Rounded cards on the dark page like the other sections: corners as the activities photo,
+   spacing as the news rail (.club-rail-row: 14px). */
+.haedal-home .track-rail { gap: 14px; }
+.haedal-home .track-rail .track-card { border-radius: var(--r-lg); }
+.haedal-home .track-rail .track-card {
+    opacity: 0;
+    transform: translateY(48px);
+    transition: flex-grow .6s var(--rail-ease), background var(--dur) var(--ease), box-shadow var(--dur) var(--ease), filter .33s var(--ease),
+        opacity .5s var(--rail-ease) calc(var(--i, 0) * 70ms), transform .7s var(--rail-ease) calc(var(--i, 0) * 70ms);
+}
+.haedal-home .track-rail.is-in .track-card { opacity: 1; transform: none; }
+/* Dark wash rising from the bottom, only on the open card. */
+.haedal-home .track-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 48%, rgba(11, 15, 25, .6) 72%, rgba(11, 15, 25, .9) 100%);
+    opacity: 0;
+    transition: opacity .33s var(--ease);
+    pointer-events: none;
+}
+.haedal-home .track-card.is-active {
+    flex-grow: 4.5;
+    background: color-mix(in srgb, var(--accent) 5%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-soft, var(--accent)) 45%, transparent);
+}
+.haedal-home .track-card:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--accent-soft, var(--accent)); }
+.haedal-home .track-card.is-active::after { opacity: 1; }
+
+.haedal-home .track-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.04);
+    transition: transform .6s var(--rail-ease);
+    pointer-events: none;
+}
+.haedal-home .track-card.is-active .track-image { transform: none; }
+/* Photo placeholder in a track card: the spine already names a closed card, so only the icon shows
+   there; on the open card the icon and label sit above the details. */
+.haedal-home .track-card .photo-placeholder { padding-bottom: 38%; }
+.haedal-home .track-card:not(.is-active) .photo-placeholder-label { display: none; }
+
+/* Collapsed: the label runs up the spine of the card. */
+.haedal-home .track-spine {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    z-index: 1;
+    color: rgba(255, 255, 255, .85);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, .8);
+    writing-mode: vertical-rl;
+    transform: translateX(-50%) rotate(180deg);
+    transition: opacity .2s var(--ease);
+}
+.haedal-home .track-card.is-active .track-spine { opacity: 0; }
+
+/* Open: details slide up from the bottom, laid out at a fixed width so they don't reflow mid-transition. */
+.haedal-home .track-detail {
+    position: absolute;
+    left: 36px;
+    bottom: 36px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: min(440px, calc(100% - 72px));
+    min-width: 280px;
+    color: #fff;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity .2s var(--ease), transform .33s var(--ease);
+    pointer-events: none;
+}
+.haedal-home .track-card.is-active .track-detail {
+    opacity: 1;
+    transform: none;
+    transition: opacity .33s var(--ease) .17s, transform .47s var(--ease) .17s;
+}
+.haedal-home .track-class { font-size: 11px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--track-color); }
+.haedal-home .track-name { margin-top: 2px; font-size: clamp(26px, 2.4vw, 36px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; color: var(--text-strong); }
+.haedal-home .track-tagline { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; color: var(--text-strong); }
+.haedal-home .track-summary { margin-top: 4px; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.haedal-home .track-more { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 14px; font-weight: 600; color: var(--track-color); }
+
+@media (prefers-reduced-motion: reduce) {
+    .haedal-home .track-card, .haedal-home .track-image, .haedal-home .track-detail { transition-duration: .01s !important; transition-delay: 0s !important; }
+    .haedal-home .track-rail .track-card { opacity: 1; transform: none; }
+}
+
+/* ---------- Activities: picked event + departure board (Activities.tsx) ---------- */
+.haedal-home .activities { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.haedal-home .activity-feature { grid-column: 1 / 8; padding: 12px; }
+/* The list on the right sets the row's height: the swap is taken out of flow so the card only fills
+   that height. The text keeps its size and the photo gives way (cropped) when the row is short. */
+.haedal-home .activity-feature { position: relative; min-height: 0; }
+.haedal-home .activity-swap { position: absolute; inset: 12px; display: flex; flex-direction: column; gap: 16px; animation: haedal-home-activity-in .5s var(--ease) both; }
+@keyframes haedal-home-activity-in { from { opacity: 0; transform: translateY(8px); } }
+.haedal-home .activity-photo { flex: 1 1 0; min-height: 0; }
+.haedal-home .activity-text { flex: none; display: flex; flex-direction: column; gap: 8px; padding: 0 12px 12px; }
+.haedal-home .activity-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.haedal-home .activity-text h3 { margin: 0; font-size: clamp(26px, 2.4vw, 36px); font-weight: 800; letter-spacing: -0.03em; color: var(--text-strong); }
+.haedal-home .activity-text p { margin: 0; max-width: 520px; font-size: 15px; line-height: 1.7; color: var(--muted); }
+.haedal-home .kind-badge { font-family: var(--font-sans); font-size: 12px; letter-spacing: 0; border-color: color-mix(in srgb, var(--kind) 45%, transparent); color: var(--text); background: color-mix(in srgb, var(--kind) 12%, transparent); }
+.haedal-home .kind-badge .dot { background: var(--kind); border-radius: 0; }
+
+.haedal-home .activity-board { grid-column: 8 / 13; justify-content: center; gap: 0; margin: 0; padding: 12px 24px; list-style: none; }
+.haedal-home .activity-row {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 22px 8px;
+    border-bottom: var(--border);
+    transition: padding var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.haedal-home .activity-board li:last-child .activity-row { border-bottom: 0; }
+.haedal-home .activity-row .index-no { font-family: var(--font-sans); font-size: 17px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--faint); transition: color var(--dur) var(--ease); }
+.haedal-home .activity-row strong { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; color: var(--muted); transition: color var(--dur) var(--ease); }
+.haedal-home .activity-when { font-family: var(--font-sans); font-size: 13px; letter-spacing: 0; color: var(--faint); text-transform: none; }
+.haedal-home .activity-row.is-active { padding-left: 16px; background: linear-gradient(90deg, var(--accent-wash), transparent 80%); }
+.haedal-home .activity-row.is-active .index-no { color: var(--accent-soft); }
+.haedal-home .activity-row.is-active strong { color: var(--text-strong); }
+
+/* White, rounded cards like the news rail (club-rail-card): no grey gap sheet behind them. */
+.haedal-home .bento.activities { gap: 24px; padding: 0; border-radius: 0; background: transparent; }
+.haedal-home .activities > .cell { padding: 14px; border-radius: var(--r-xl); background: var(--card); color: var(--card-ink); }
+.haedal-home .activities .activity-photo { border-radius: var(--r-lg); }
+.haedal-home .activities .activity-swap { inset: 14px; }
+.haedal-home .activities .activity-text { padding: 0 14px 10px; }
+.haedal-home .activities .cell-label { color: var(--card-faint); }
+.haedal-home .activities .activity-text h3 { color: var(--card-ink); }
+.haedal-home .activities .activity-text p { color: var(--card-muted); }
+.haedal-home .activities .kind-badge { color: var(--card-ink); }
+.haedal-home .activities .activity-board { padding: 24px 28px; }
+.haedal-home .activities .activity-row { border-bottom-color: var(--card-line); border-radius: var(--r-md); }
+.haedal-home .activities .activity-row .index-no, .haedal-home .activities .activity-when { color: var(--card-faint); }
+.haedal-home .activities .activity-row strong { color: var(--card-muted); }
+.haedal-home .activities .activity-row.is-active { background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 12%, transparent), transparent 80%); }
+.haedal-home .activities .activity-row.is-active .index-no { color: var(--accent); }
+.haedal-home .activities .activity-row.is-active strong { color: var(--card-ink); }
+
+/* ---------- Club rail: a row of 3:4 cards that scrolls sideways (ClubRail.tsx) ---------- */
+.haedal-home .club-rail { display: flex; flex-direction: column; gap: clamp(24px, 5svh, 48px); }
+/* Runs out to the screen's edges. The row starts on the right: the first card sits where the second card
+   is cut in half by the screen's right edge (never left of the page content), then slides in with the scroll. */
+.haedal-home .club-rail-row {
+    /* Card size, 3:4. */
+    --rail-h: min(58svh, 520px, 104vw);
+    --rail-w: calc(var(--rail-h) * .75);
+    --rail-gap: 24px;
+    display: flex;
+    gap: var(--rail-gap);
+    margin: 0 calc(var(--sheet-pad) * -1);
+    padding: 8px var(--sheet-pad) 24px max(var(--sheet-pad), calc(100cqw - var(--rail-w) * 1.5 - var(--rail-gap)));
+}
+.haedal-home .club-rail-card {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    width: var(--rail-w);
+    height: var(--rail-h);
+    padding: calc(var(--rail-w) * .036);
+    border: 0;
+    border-radius: calc(var(--rail-w) * .095);
+    background: var(--card);
+    color: var(--card-ink);
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    /* Entrance: the cards rise in one after another (--i), once. */
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity .5s var(--ease) calc(var(--i, 0) * 70ms), transform .7s cubic-bezier(.22, 1, .36, 1) calc(var(--i, 0) * 70ms);
+}
+.haedal-home .club-rail.is-in .club-rail-card { opacity: 1; transform: none; }
+.haedal-home .club-rail-card.is-club { cursor: default; }
+.haedal-home .club-rail-visual {
+    position: relative;
+    flex: 1;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: calc(var(--rail-w) * .07);
+    transition: transform var(--dur) var(--ease);
+}
+.haedal-home .club-rail-card:hover .club-rail-visual { transform: scale(.98); }
+.haedal-home .club-rail-visual.is-club { background: linear-gradient(170deg, var(--card-sunk), var(--card-line-strong)); }
+.haedal-home .club-rail-chip {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 46%;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 14%;
+    font-size: calc(var(--rail-w) * .07);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    background: linear-gradient(170deg, var(--photo-color), color-mix(in srgb, var(--photo-color) 60%, #000));
+    box-shadow: 0 12px 28px rgb(0 0 0 / .18);
+    /* A fanned-out stack of the 소모임 cards. */
+    transform: translate(-50%, -50%) translate(calc((var(--i) - 1.5) * 22%), calc((var(--i) - 1.5) * -10%)) rotate(calc((var(--i) - 1.5) * 7deg));
+}
+.haedal-home .club-rail-visual.is-news {
+    background:
+        radial-gradient(90% 70% at 0% 0%, color-mix(in srgb, var(--accent) 35%, transparent), transparent 65%),
+        var(--visual-night);
+    color: #fff;
+}
+.haedal-home .club-rail-visual.is-event { background: linear-gradient(180deg, #a9c8f0, #e6eefa); color: #fff; align-content: center; }
+.haedal-home .club-rail-tag {
+    position: absolute;
+    left: 8%;
+    top: 7%;
+    font-size: 11px;
+    letter-spacing: .08em;
+    opacity: .75;
+}
+.haedal-home .club-rail-date {
+    font-size: calc(var(--rail-w) * .24);
+    font-weight: 300;
+    letter-spacing: -0.04em;
+    line-height: 1;
+}
+.haedal-home .club-rail-time { margin-top: 10px; font-size: 13px; text-align: center; }
+.haedal-home .club-rail-text {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--rail-w) * .025);
+    padding: calc(var(--rail-w) * .075) calc(var(--rail-w) * .07) calc(var(--rail-w) * .085);
+}
+.haedal-home .club-rail-kicker { font-size: calc(var(--rail-w) * .044); color: var(--card-muted); }
+.haedal-home .club-rail-name {
+    overflow: hidden;
+    font-size: calc(var(--rail-w) * .058);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* ---------- Home section headings (HomeHeading.tsx) ---------- */
+.haedal-home .home-heading { margin-bottom: 48px; }
+.haedal-home .about-section .home-heading { margin-bottom: 0; }
+.haedal-home .club-rail .home-heading { margin-bottom: 0; }
+
+/* Fades up once, the first time it scrolls into view (Reveal.tsx). */
+.haedal-home .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: calc(var(--d, 0) * 110ms); }
+.haedal-home .reveal.is-in { opacity: 1; transform: none; }
+
+/* Full-bleed band inside the night sheet; its content lines up with the page content. */
+.haedal-home .home-band { margin: 0 calc(var(--sheet-pad) * -1); padding: 120px 0; }
+.haedal-home .home-band { color: var(--text); }
+.haedal-home .home-inner { padding: 0 var(--sheet-pad); }
+
+/* ---------- About (About.tsx) ---------- */
+.haedal-home .about-section { padding-top: calc(var(--space-section) * .5); color: var(--text); }
+/* Same columns as the photos below, so each word sits over the middle of its photo; the rule runs
+   the whole way from one word to the next (each word's side rules grow to fill its column and reach
+   across the gap, so they meet), keeping the same clearance on both sides of every word. */
+.haedal-home .about-pillars {
+    --pillar-gap: 12px;
+    --pillar-clear: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--pillar-gap);
+    margin: 72px calc(var(--sheet-pad) * -1) 40px;
+    padding: 0 12px;
+    font-size: clamp(15px, 1.6vw, 18px);
+    font-weight: 700;
+    color: var(--text-strong);
+}
+.haedal-home .about-pillars span { display: flex; align-items: center; gap: var(--pillar-clear); white-space: nowrap; }
+.haedal-home .about-pillars span::before,
+.haedal-home .about-pillars span::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, .3);
+}
+.haedal-home .about-pillars span::before { margin-left: calc(var(--pillar-gap) / -2); }
+.haedal-home .about-pillars span::after { margin-right: calc(var(--pillar-gap) / -2); }
+/* No rule before the first word or after the last (kept in the layout so every word stays centred). */
+.haedal-home .about-pillars span:first-child::before,
+.haedal-home .about-pillars span:last-child::after { visibility: hidden; }
+/* Edge to edge, a 12px margin each side. */
+.haedal-home .about-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 calc(var(--sheet-pad) * -1); padding: 0 12px; list-style: none; }
+
+.haedal-home .photo { position: relative; overflow: hidden; border-radius: var(--r-xs); background: #1A1F5C; aspect-ratio: 4 / 3; }
+.haedal-home .photo img { width: 100%; height: 100%; object-fit: cover; }
+.haedal-home .photo-placeholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 10px;
+    padding: 16px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: normal;
+    line-height: 1.4;
+    text-align: center;
+    color: rgba(255, 255, 255, .6);
+    background:
+        radial-gradient(120% 90% at 20% 0%, rgba(124, 140, 255, .35), transparent 60%),
+        radial-gradient(90% 80% at 100% 100%, rgba(255, 201, 60, .18), transparent 60%),
+        linear-gradient(160deg, #1F2468, #12164A);
+}
+.haedal-home .photo-placeholder svg { width: 28px; height: 28px; opacity: .8; }
+
+/* ---------- Yearly schedule (YearlySchedule.tsx) ---------- */
+.haedal-home .home-band#schedule { margin-top: var(--space-section); }
+.haedal-home .schedule-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 0; list-style: none; font-size: 12px; color: var(--text-soft); }
+.haedal-home .schedule-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.haedal-home .schedule-legend li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.haedal-home .schedule-term { display: grid; grid-template-columns: 72px 1fr; gap: 20px; padding: 28px 0; border-top: 1px solid var(--line-strong); }
+.haedal-home .schedule-term h3 { margin: 8px 0 0; font-size: 16px; font-weight: 800; color: var(--text-strong); }
+.haedal-home .schedule-months { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+/* White, rounded cards like the news rail (club-rail-card). */
+.haedal-home .schedule-months > li { display: grid; align-content: start; gap: 10px; min-height: 140px; padding: 20px 18px; border-radius: var(--r-lg); background: var(--card); }
+.haedal-home .schedule-month { font-size: 15px; font-weight: 800; color: var(--card-ink); }
+.haedal-home .schedule-months ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.haedal-home .schedule-months ul li { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #3A3E63; }
+.haedal-home .schedule-months ul li::before { content: ''; flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+.haedal-home .schedule-note { margin: 4px 0 0; padding-top: 20px; border-top: 1px solid var(--line-strong); font-size: 13px; color: var(--text-soft); }
+.haedal-home .schedule-note a { font-weight: 700; color: var(--accent-soft); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Recruit (RecruitBanner.tsx) ---------- */
+.haedal-home .recruit {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+    align-items: center;
+    gap: 32px;
+    overflow: hidden;
+    padding: 64px 56px;
+    /* White, rounded card like the news rail (club-rail-card). */
+    border-radius: var(--r-xl);
+    color: var(--card-ink);
+    background: var(--card);
+}
+.haedal-home .recruit h2 { margin: 0 0 16px; font-size: clamp(24px, 3vw, 34px); line-height: 1.35; color: var(--card-ink); }
+.haedal-home .recruit .kicker { color: var(--accent); }
+.haedal-home .recruit-copy p:not(.kicker) { margin: 0 0 28px; font-size: 14px; color: var(--card-muted); }
+.haedal-home .recruit-actions { display: flex; align-items: center; gap: 12px; }
+.haedal-home .recruit-button { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: var(--r-pill); background: var(--highlight); color: var(--highlight-ink); font-size: 14px; font-weight: 800; transition: transform .3s var(--ease), background-color .3s ease; }
+.haedal-home .recruit-button:hover { background: var(--highlight-hover); transform: translateY(-2px); }
+.haedal-home .recruit-social { display: flex; gap: 8px; }
+.haedal-home .recruit-social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--card-line-strong); color: var(--card-muted); transition: background-color .3s ease, color .3s ease, border-color .3s ease; }
+.haedal-home .recruit-social a:hover { background: var(--card-sunk); border-color: var(--card-faint); color: var(--card-ink); }
+.haedal-home .recruit-social svg { width: 18px; height: 18px; }
+.haedal-home .recruit-friends { width: 100%; height: auto; }
+
+/* ---------- News rail pin (ClubRail.tsx, useHorizontalPin) ----------
+   The section is taller than the screen by the row's travel; the rail sticks to the screen while the
+   page scrolls through it, and the row slides left 1:1 with the scroll. */
+.haedal-home .club-rail-section { box-sizing: content-box; height: calc(100svh + var(--travel, 0px)); }
+.haedal-home .club-rail-section .club-rail { position: sticky; top: 0; height: 100svh; justify-content: center; padding-top: 48px; }
+.haedal-home .club-rail-section .club-rail-row { will-change: transform; }
+@media (prefers-reduced-motion: reduce) {
+    .haedal-home .club-rail-section { height: auto; }
+    .haedal-home .club-rail-section .club-rail { position: static; height: auto; padding-top: 0; }
+    .haedal-home .club-rail-section .club-rail-row { overflow-x: auto; will-change: auto; }
+    .haedal-home .reveal { opacity: 1; transform: none; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+    .haedal-home .track-detail { left: 24px; bottom: 24px; width: calc(100% - 48px); min-width: 240px; }
+    .haedal-home .activity-feature, .haedal-home .activity-board { grid-column: 1 / -1; }
+    /* Stacked, nothing sits beside the card: it takes its own height again. */
+    .haedal-home .activity-swap, .haedal-home .activities .activity-swap { position: static; }
+    .haedal-home .activity-photo { flex: none; aspect-ratio: 16 / 10; }
+    .haedal-home .schedule-months { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+    /* No hover on touch: stack the cards, every one open. */
+    .haedal-home .track-rail { flex-direction: column; height: auto; }
+    .haedal-home .track-card { flex: none; height: 188px; }
+    .haedal-home .track-card::after, .haedal-home .track-detail { opacity: 1; transform: none; }
+    .haedal-home .track-detail { left: 20px; bottom: 20px; width: calc(100% - 40px); min-width: 0; }
+    .haedal-home .track-summary, .haedal-home .track-spine { display: none; }
+    .haedal-home .track-more { margin-top: 8px; }
+    .haedal-home .track-image { transform: none; }
+    .haedal-home .track-card .photo-placeholder { padding-bottom: 16px; place-content: start end; }
+    .haedal-home .track-card .photo-placeholder-label { display: none; }
+    .haedal-home .cell-arrow { right: 20px; bottom: 20px; }
+    .haedal-home .activity-feature { padding: 8px; }
+    .haedal-home .activity-text { padding: 0 8px 8px; }
+    .haedal-home .activity-board { padding: 4px 16px; }
+    .haedal-home .activity-row { grid-template-columns: 36px minmax(0, 1fr) auto; padding: 13px 4px; }
+    .haedal-home .activity-row.is-active { padding-left: 10px; }
+    .haedal-home .activity-row .index-no { font-size: 15px; }
+    .haedal-home .activity-row strong { font-size: 15px; }
+    .haedal-home .club-rail-row { --rail-gap: 14px; }
+    .haedal-home .home-band { padding: 80px 0; }
+    .haedal-home .home-heading { margin-bottom: 32px; }
+    .haedal-home .about-pillars { --pillar-gap: 8px; --pillar-clear: 10px; margin-top: 48px; margin-bottom: 28px; padding: 0 var(--gutter); font-size: 14px; }
+    .haedal-home .about-photos { grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 var(--gutter); }
+    .haedal-home .about-photos > li:first-child { grid-column: 1 / -1; }
+    .haedal-home .schedule-term { grid-template-columns: 1fr; gap: 12px; }
+    .haedal-home .schedule-term h3 { margin: 0; }
+    .haedal-home .schedule-months { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .haedal-home .schedule-months > li { min-height: 0; padding: 12px; }
+    .haedal-home .recruit { grid-template-columns: 1fr; padding: 40px 24px 0; }
+    .haedal-home .recruit-friends { width: 80%; margin: 0 auto -6px; }
+    .haedal-home .club-rail-row { --rail-h: min(56svh, 104vw); }
+}

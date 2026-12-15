@@ -1,25 +1,38 @@
-import {Activities} from '../components/Activities';
-import {Hero} from '../components/Hero';
-import {IntroStats} from '../components/IntroStats';
-import {JoinBanner} from '../components/JoinBanner';
-import {NewsPreview} from '../components/NewsPreview';
-import {QuickLinks} from '../components/QuickLinks';
-import {TrackGrid} from '../components/TrackGrid';
-import {UpcomingSchedule} from '../components/UpcomingSchedule';
-import {WeeklySchedule} from '../components/WeeklySchedule';
+import {About} from '../components/About.tsx';
+import {Activities} from '../components/Activities.tsx';
+import {ClubRail} from '../components/ClubRail.tsx';
+import {Hero} from '../components/Hero.tsx';
+import {RecruitBanner} from '../components/RecruitBanner.tsx';
+import {TrackGrid} from '../components/TrackGrid.tsx';
+import {YearlySchedule} from '../components/YearlySchedule.tsx';
+import {HOME_NAVIGATION, type HomeNavigation} from '../data/navigation.ts';
 
-export function HomePage() {
+import '../styles/sections.css';
+import '../styles/hero.css';
+import '../styles/theme-light.css';
+
+interface HomePageProps {
+    navigation?: HomeNavigation;
+}
+
+export function HomeContent({navigation = HOME_NAVIGATION}: HomePageProps) {
     return (
         <>
             <Hero />
-            <QuickLinks />
-            <IntroStats />
-            <TrackGrid />
-            <WeeklySchedule />
-            <Activities />
-            <NewsPreview />
-            <UpcomingSchedule />
-            <JoinBanner />
+            <div className="night-sheet" data-typewriter-skip="">
+                <About />
+                <Activities />
+                <TrackGrid bootcampHref={navigation.bootcampHref} />
+                <YearlySchedule calendarHref={navigation.calendarHref} />
+                <ClubRail calendarHref={navigation.calendarHref ?? '#schedule'} />
+                <RecruitBanner bootcampHref={navigation.bootcampHref} />
+            </div>
         </>
     );
 }
+
+export function HomePage({navigation = HOME_NAVIGATION}: HomePageProps = {}) {
+    return <HomeContent navigation={navigation} />;
+}
+
+export default HomePage;

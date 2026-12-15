@@ -1,0 +1,13 @@
+.haedal-home {
+    --page: 1240px;
+    position: relative;
+    isolation: isolate;
+    container-type: inline-size;
+    min-height: 100vh;
+}
+
+.haedal-home.is-scrolling main { pointer-events: none; }
+
+.haedal-home main { max-width: calc(var(--page) + var(--gutter) * 2); padding: 0 var(--gutter); margin: 0 auto; min-height: 65vh; }
+.haedal-home main.page-content { padding-block: 40px; }
+.haedal-home .section { padding-top: var(--space-section); }

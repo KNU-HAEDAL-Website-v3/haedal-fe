@@ -1,0 +1,40 @@
+/* ---------- Hero: black wordmark ---------- */
+.haedal-home[data-haedal-theme="light"] .hero { color: var(--text); }
+.haedal-home[data-haedal-theme="light"] .hero-letter { fill: #000; }
+.haedal-home[data-haedal-theme="light"] .hero-tagline { fill: rgba(0, 0, 0, .72); }
+.haedal-home[data-haedal-theme="light"] .hero-symbol { stroke: #000; }
+/* HAE + the sun ring in red, DAL + the crescent in yellow (a deep gold, so it reads on the light page). */
+.haedal-home[data-haedal-theme="light"] .hero-letter.is-hae { fill: #E5323B; }
+.haedal-home[data-haedal-theme="light"] .hero-letter.is-dal { fill: #F2A900; }
+.haedal-home[data-haedal-theme="light"] .hero-symbol .is-hae { stroke: #E5323B; }
+.haedal-home[data-haedal-theme="light"] .hero-symbol .is-dal { stroke: #F2A900; }
+.haedal-home[data-haedal-theme="light"] .hero-orbit { stroke: rgba(0, 0, 0, .5); }
+
+/* Yellow eyebrows would vanish on white: a warm orange between the page's red and yellow. */
+.haedal-home[data-haedal-theme="light"] .kicker { color: #D9480F; }
+
+/* ---------- Home sections ---------- */
+.haedal-home[data-haedal-theme="light"] .about-pillars span::before,
+.haedal-home[data-haedal-theme="light"] .about-pillars span::after { background: rgba(0, 0, 0, .2); }
+
+/* Photo placeholders and empty photo frames: black instead of navy, with the page's red and yellow. */
+.haedal-home[data-haedal-theme="light"] :is(.photo, .club-photo) { background: var(--card); }
+.haedal-home[data-haedal-theme="light"] .photo-placeholder {
+    background:
+        radial-gradient(120% 90% at 20% 0%, rgba(255, 90, 90, .22), transparent 60%),
+        radial-gradient(90% 80% at 100% 100%, rgba(255, 201, 60, .18), transparent 60%),
+        linear-gradient(160deg, #1C1C24, #0A0A0F);
+}
+
+/* Track cards are photos with a dark wash: their text stays white. */
+.haedal-home[data-haedal-theme="light"] .track-card {
+    --text-strong: #FFFFFF;
+    --muted: rgba(255, 255, 255, .72);
+    background: var(--card);
+}
+.haedal-home[data-haedal-theme="light"] .track-card.is-active {
+    background: var(--card);
+    box-shadow: inset 0 0 0 1px var(--card-line-strong);
+}
+
+.haedal-home[data-haedal-theme="light"] .schedule-months ul li { color: #D4D4DE; }

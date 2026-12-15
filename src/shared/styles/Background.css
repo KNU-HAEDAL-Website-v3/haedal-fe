@@ -1,0 +1,56 @@
+.site-background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+        radial-gradient(70% 60% at 0% 0%, rgba(80, 20, 135, .85), transparent 70%),
+        radial-gradient(55% 55% at 100% 0%, rgba(6, 92, 138, .8), transparent 70%),
+        radial-gradient(60% 45% at 38% 8%, rgba(36, 24, 135, .7), transparent 75%),
+        radial-gradient(50% 50% at 0% 100%, rgba(28, 18, 80, .6), transparent 70%),
+        linear-gradient(180deg, #080B52 0%, #050843 45%, #020633 100%);
+}
+.site-background .star-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    /* One extra tile below the screen, so the layer can wrap a whole tile without a gap. */
+    height: calc(100% + var(--tile));
+    background-repeat: repeat;
+    background-size: var(--tile) var(--tile);
+}
+/* Far: small faint stars, slow. Near: bigger shining stars, faster. */
+.site-background .star-layer.is-far { --depth: .1; }
+.site-background .star-layer.is-near { --depth: .25; }
+
+/* Parallax, pure CSS: a scroll-driven animation tied to the page scroll, run by the compositor in
+   the same frame as the scroll (no JS, no lag). Each iteration moves the layer up one tile while
+   the page scrolls tile / depth px, so the layer travels depth × scroll and wraps seamlessly.
+   Without support (or with reduced motion) the stars simply stay still. */
+@keyframes haedal-home-star-drift {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(0, calc(var(--tile) * -1), 0); }
+}
+@supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .site-background .star-layer {
+            --loops: 40;
+            will-change: transform;
+            animation-name: haedal-home-star-drift;
+            animation-timing-function: linear;
+            animation-fill-mode: both;
+            animation-iteration-count: var(--loops);
+            animation-duration: auto;
+            animation-timeline: scroll(root block);
+            /* Range in scroll px: (tile / depth) per loop. Pages shorter than this just stop early. */
+            animation-range: 0px calc(var(--tile) / var(--depth) * var(--loops));
+        }
+    }
+}
+
+/* Phones and touch screens: the star field holds still (no scroll-linked layers to composite). */
+@media (max-width: 760px), (hover: none) {
+    .site-background .star-layer { animation: none !important; will-change: auto !important; }
+}

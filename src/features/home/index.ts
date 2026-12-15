@@ -1,6 +1,5 @@
-export {HomePage} from './pages/HomePage';
-export {useMembershipDialogs} from './hooks/useMembershipDialogs';
-export {TRACKS} from './data/tracks';
+export {HomeContent, HomePage, HomePage as default} from './pages/HomePage.tsx';
+export type {HomeNavigation} from './data/navigation';
 
 export const homeFeature = {
     route: 'home',

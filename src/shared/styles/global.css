@@ -1,0 +1,83 @@
+@import './fonts.css';
+@import './variables.css';
+@import './reset.css';
+
+.haedal-home {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    font-feature-settings: 'ss06', 'tnum' 0;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+.haedal-home hr { border: 0; border-top: var(--border); margin: 20px 0; }
+.haedal-home :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.haedal-home #haedal-home-content:focus { outline: none; }
+.haedal-home ::selection { background: var(--accent); color: var(--accent-ink); }
+
+.haedal-home h1, .haedal-home h2, .haedal-home h3, .haedal-home h4 { font-weight: 800; letter-spacing: -0.03em; word-break: keep-all; color: var(--text); }
+.haedal-home h1 { font-size: clamp(40px, 5vw, 64px); line-height: 1.05; }
+.haedal-home h2 { font-size: clamp(28px, 3vw, 40px); line-height: 1.15; }
+.haedal-home h3 { font-size: 20px; line-height: 1.3; font-weight: 700; }
+.haedal-home h4 { font-size: 14px; line-height: 1.4; font-weight: 700; letter-spacing: -0.01em; }
+.haedal-home p { word-break: keep-all; }
+
+/* Micro code: the small mono layer that labels everything. */
+.haedal-home .pixel, .haedal-home .eyebrow, .haedal-home .mono {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+.haedal-home .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); margin-bottom: 20px; }
+.haedal-home .eyebrow::before { content: ''; width: 6px; height: 6px; background: var(--accent); }
+.haedal-home .muted { color: var(--muted); }
+
+/* Badge / tag — a bordered chip in mono. */
+.haedal-home .tag, .haedal-home .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 22px;
+    padding: 0 8px;
+    border: var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .02em;
+    line-height: 1;
+    white-space: nowrap;
+    vertical-align: middle;
+    border-radius: var(--r-xs);
+}
+.haedal-home .badge.is-accent { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 35%, transparent); background: var(--accent-wash); }
+.haedal-home .badge.is-dark { background: var(--text); border-color: var(--text); color: var(--bg); }
+.haedal-home .badge .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+.haedal-home .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; }
+
+.haedal-home .text-link { font-size: 14px; font-weight: 600; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.haedal-home .text-link:hover { color: var(--accent); }
+
+.haedal-home .skip-link { position: fixed; top: -100px; left: 16px; z-index: 50; padding: 10px 16px; border-radius: var(--r-sm); background: var(--text); color: var(--bg); }
+.haedal-home .skip-link:focus { top: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .haedal-home *, .haedal-home *::before, .haedal-home *::after { transition-duration: 0s !important; animation: none !important; }
+}
+
+/* ---------- First-visit typing intro (lib/typewriter.ts) ---------- */
+.haedal-home ::highlight(tw-hidden) { color: transparent; text-shadow: none; }
+.haedal-home [data-tw="hidden"] { visibility: hidden; }
+.haedal-home [data-tw="typing"] { animation: haedal-home-tw-unit-type 240ms steps(4, end) both; }
+@keyframes haedal-home-tw-unit-type {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+}
